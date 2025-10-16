@@ -1,0 +1,10 @@
+[build]
+  publish = "out"
+  command = "npm run export"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    content-type = "application/manifest+json"
+
+

@@ -1,0 +1,41 @@
+{
+  "name": "agetwin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AgeTwin — Arabic-first age calculator (Hijri ↔ Gregorian) using Next.js App Router and TypeScript, statically exported for Netlify.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "export": "next build",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "age",
+    "hijri",
+    "gregorian",
+    "calculator",
+    "arabic",
+    "nextjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}
