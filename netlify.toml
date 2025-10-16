@@ -1,6 +1,9 @@
 [build]
   publish = "out"
-  command = "npm run export"
+  command = "npm run build && npm run export"
+
+[build.environment]
+  NEXT_PUBLIC_SITE_URL = "https://agehijri.netlify.app"
 
 [[headers]]
   for = "/manifest.webmanifest"

@@ -55,6 +55,8 @@ const dict = {
   }
 } as const;
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://agehijri.netlify.app';
+
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>('ar');
   const [dob, setDob] = useState<string>('');
@@ -112,16 +114,18 @@ export default function HomePage() {
 
   const todayStr = new Date().toISOString().slice(0, 10);
 
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "AgeTwin — Arabic Age Calculator",
+    url: SITE_URL + "/",
+    description: "حاسبة العمر العربية: حساب العمر بالميلادي والهجري (تقريبي مدني).",
+    inLanguage: "ar"
+  };
+
   return (
     <main className="container">
-      <script type="application/ld+json" suppressHydrationWarning>
-        {JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'AgeTwin',
-          url: 'https://agetwin.example.com/'
-        })}
-      </script>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
       <header className="header">
         <Logo />
         <div className="titles">

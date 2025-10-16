@@ -1,36 +1,46 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://agehijri.netlify.app';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://agetwin.example.com'),
-  title: {
-    default: 'AgeTwin — حاسبة العمر (هجري ↔ ميلادي)',
-    template: '%s — AgeTwin'
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'AgeTwin — حاسبة العمر (هجري ↔ ميلادي)', template: '%s — AgeTwin' },
   description: 'حاسبة العمر — حساب العمر بالهجري والميلادي مع توضيح أن التقويم الهجري المستخدم تقويم مدني تقريبي.',
-  alternates: {
-    canonical: '/' 
-  },
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    url: 'https://agetwin.example.com/',
+    url: SITE_URL + '/',
     title: 'AgeTwin — حاسبة العمر (هجري ↔ ميلادي)',
     description: 'حاسبة العمر العربية: حساب العمر بالهجري والميلادي (تقويم هجري مدني تقريبي).',
-    images: ['/og-default.png']
+    images: [SITE_URL + '/og-default.png']
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AgeTwin — Arabic Age Calculator (Hijri ↔ Gregorian)',
     description: 'Arabic age calculator with Hijri civil approximation and Gregorian age.',
-    images: ['/og-default.png']
+    images: [SITE_URL + '/og-default.png']
   },
-  icons: {
-    icon: '/favicon.ico',
-    other: [{ rel: 'manifest', url: '/site.webmanifest' }]
-  }
+  icons: { icon: '/favicon.ico', other: [{ rel: 'manifest', url: '/site.webmanifest' }] }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "AgeTwin",
+    url: SITE_URL + "/",
+    description: "حاسبة العمر بالهجري والميلادي — Arabic age calculator (Hijri ↔ Gregorian).",
+    inLanguage: "ar"
+  };
+  const webAppJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "AgeTwin — Hijri & Gregorian Age Calculator",
+    applicationCategory: "CalculatorApplication",
+    operatingSystem: "All",
+    url: SITE_URL + "/"
+  };
   return (
     <html lang="ar" dir="rtl">
       <head>
@@ -40,6 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR-CLIENT-ID" crossOrigin="anonymous"></script>
         */}
         <meta name="theme-color" content="#0f172a" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
       </head>
       <body>{children}</body>
     </html>
