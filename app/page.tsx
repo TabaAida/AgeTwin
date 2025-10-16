@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Logo } from '../components/Logo';
-import { AdSlot } from '../components/AdSlot';
+import AdSlot from '@/components/AdSlot';
 import { LangToggle } from '../components/LangToggle';
 import { diffGregorian, gregorianToJD, jdToIslamicCivil, diffIslamicApprox, totalDaysBetween, totalHoursBetween } from '../lib/age';
 
@@ -139,7 +139,10 @@ export default function HomePage() {
         <LangToggle lang={lang} onToggle={() => setLang(lang === 'ar' ? 'en' : 'ar')} />
       </header>
 
-      <AdSlot position="top" />
+      <section className="my-6">
+        {/* Example Ad unit; replace slot with your own from AdSense dashboard */}
+        <AdSlot slot="1234567890" />
+      </section>
 
       <section className="card">
         <p className="intro">{t.intro}</p>
@@ -167,7 +170,9 @@ export default function HomePage() {
         <p className="disclaimer">{t.disclaimer}</p>
       </section>
 
-      <AdSlot position="bottom" />
+      <section className="my-6">
+        <AdSlot slot="1234567890" />
+      </section>
 
       <footer className="footer">
         <nav>

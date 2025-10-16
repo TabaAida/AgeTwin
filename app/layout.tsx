@@ -46,9 +46,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* AdSense (enable after approval)
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR-CLIENT-ID" crossOrigin="anonymous"></script>
-        */}
+        {/* Google AdSense integration: global loader */}
+        {process.env.NODE_ENV === 'production' ? (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2571147225025713"
+            crossOrigin="anonymous"
+          />
+        ) : (
+          <script dangerouslySetInnerHTML={{ __html: "console.log('AdSense disabled in dev');" }} />
+        )}
         <meta name="theme-color" content="#0f172a" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
