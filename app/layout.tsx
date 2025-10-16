@@ -57,6 +57,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script dangerouslySetInnerHTML={{ __html: "console.log('AdSense disabled in dev');" }} />
         )}
         <meta name="theme-color" content="#0f172a" />
+        <meta
+  name="google-site-verification"
+  content="RuNIqrZVKKvxk5YoYiDlLehOf4B4YUru5hKGyvoBeSM"
+/>
+
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
       </head>
