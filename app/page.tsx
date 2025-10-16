@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Logo } from '../components/Logo';
-import AdSlot from '@/components/AdSlot';
+import AdSlot from '../components/AdSlot';
 import { LangToggle } from '../components/LangToggle';
 import { diffGregorian, gregorianToJD, jdToIslamicCivil, diffIslamicApprox, totalDaysBetween, totalHoursBetween } from '../lib/age';
 

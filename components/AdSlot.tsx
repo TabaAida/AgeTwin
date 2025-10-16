@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import type { CSSProperties } from 'react';
 
-type Props = { slot: string; style?: React.CSSProperties };
+type Props = { slot: string; style?: CSSProperties };
 
 export default function AdSlot({ slot, style }: Props) {
   useEffect(() => {
